@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖若瑟五校 · 高三數學 · 微積分測驗前複習精選 (全套 40 題) 互動投影簡報</title>
+  <meta name="description" content="聖若瑟教區中學第五校高三理組微積分測驗前練習：30道選擇題與10道解答題，涵蓋不定積分公式、換元法、定積分性質、切線方程、單調極值、反曲點、變上限積分與平面面積一頁一題互動投影簡報（支援原生微軟 Word OMML 方程式複製）" />
+  <link rel="stylesheet" href="style.css?v=20261023b" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+</head>
+<body>
+  <!-- 封面 -->
+  <section id="cover" class="cover">
+    <div class="cover-top-bar">
+      <button class="cover-teacher-btn" id="coverTeacherBtn" title="教師專用：設定課堂開放進度">⚙️ 課堂進度控制</button>
+    </div>
+    <div class="cover-inner">
+      <p class="cover-eyebrow">聖若瑟教區中學第五校 · 高三理組數學 · 測驗前衝刺複習</p>
+      <h1 class="cover-title">微積分測驗前練習精選<br><span style="font-size: 0.85em; opacity: 0.95; color: #38bdf8;">30 道精選選擇題 · 10 道解答大題 · 全套原生 OMML 支援</span></h1>
+      <p class="cover-sub">不定積分基本公式 · 化簡求積 · 換元積分法 · 定積分運算 · 曲線切線方程 · 單調極值反曲點 · 閉區間最值 · 變上限積分求導 · 拋物線三次曲線圍成面積 · 容積優化應用</p>
+      
+      <!-- 傳送門：切換至四校聯考真題、微積分思維本、空間向量、複數與 OMML 方程式庫 -->
+      <div style="margin: 14px 0 18px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <a href="index.html" class="portal-link-btn" style="display:inline-block;padding:8px 18px;background:rgba(37,99,235,0.25);border:1px solid rgba(96,165,250,0.4);color:#93c5fd;text-decoration:none;border-radius:20px;font-size:0.9rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:all .2s;">🏛️ 澳門四校聯考真題庫 (2021-2025)</a>
+        <a href="integral.html" class="portal-link-btn" style="display:inline-block;padding:8px 18px;background:rgba(14,165,233,0.25);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;text-decoration:none;border-radius:20px;font-size:0.9rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:all .2s;">⚡ 100分鐘積分專題練習</a>
+        <a href="calculus.html" class="portal-link-btn" style="display:inline-block;padding:8px 18px;background:rgba(124,58,237,0.25);border:1px solid rgba(167,139,250,0.4);color:#c4b5fd;text-decoration:none;border-radius:20px;font-size:0.9rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:all .2s;">📘 高三微積分思維本</a>
+        <a href="omml.html" class="portal-link-btn" style="display:inline-block;padding:8px 18px;background:rgba(5,150,105,0.25);border:1px solid rgba(52,211,153,0.4);color:#6ee7b7;text-decoration:none;border-radius:20px;font-size:0.9rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:all .2s;">📐 原生 OMML 方程式彙編庫</a>
+        <a href="微積分測驗前練習_完整解析與OMML對照手冊.docx" class="portal-link-btn" download style="display:inline-block;padding:8px 18px;background:rgba(239,68,68,0.25);border:1px solid rgba(248,113,113,0.4);color:#fca5a5;text-decoration:none;border-radius:20px;font-size:0.9rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:all .2s;">🎓 下載完整解析與OMML手冊 (.docx)</a>
+      </div>
+
+      <div class="cover-chapters" id="coverChapters"></div>
+      <button class="cover-start" id="startBtn">開始微積分測驗前衝刺複習 →</button>
+      <p class="cover-hint">用 ← → 鍵換題 · K 鍵展開考點 · A 鍵展開解答 · Q 鍵放大題目 · 虛擬雷射筆與畫筆 · 📋 支援微軟 Word 原生 OMML 一鍵複製</p>
+    </div>
+  </section>
+
+  <!-- 主體 -->
+  <div id="app" class="app hidden">
+    <!-- 頂部列 -->
+    <header class="topbar">
+      <button class="home-btn" id="homeBtn" title="回封面">✦ 微積分測驗前複習</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="top-actions">
+        <button class="ghost-btn teacher-ctrl-btn" id="topTeacherBtn" title="課堂開放進度控制">⚙️ 課堂進度控制</button>
+        <button class="ghost-btn" id="tocToggle" title="目錄">☰ 目錄</button>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- 目錄側欄 -->
+      <aside class="toc" id="toc"></aside>
+
+      <!-- 舞台 -->
+      <main class="stage">
+        <div class="slide" id="slide"></div>
+
+        <!-- 底部控制列 -->
+        <div class="controlbar">
+          <button class="nav-btn" id="prevBtn">‹ 上一頁</button>
+          <div class="progress">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <span class="progress-text" id="progressText">1 / 1</span>
+          </div>
+          <button class="nav-btn" id="nextBtn">下一頁 ›</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- 授課教具：畫筆畫布、雷射點、浮動工具列 -->
+    <canvas id="penCanvas" class="pen-canvas"></canvas>
+    <div id="laserDot" class="laser-dot hidden"></div>
+    <div id="dock" class="dock">
+      <button class="dbtn" id="dkSidebar" title="收合／展開側欄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+      </button>
+      <button class="dbtn" id="dkPrev" title="上一頁 (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>
+      </button>
+      <button class="dbtn" id="dkNext" title="下一頁 (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+      </button>
+      <div class="dsep"></div>
+      <button class="dbtn" id="dkLaser" title="雷射筆 (L)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="dbtn" id="dkPen" title="畫筆 (P)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <div class="dcolors hidden" id="dkColors">
+        <button class="dcolor active" data-c="#e11d48" style="--sc:#e11d48" title="紅"></button>
+        <button class="dcolor" data-c="#2563eb" style="--sc:#2563eb" title="藍"></button>
+        <button class="dcolor" data-c="#059669" style="--sc:#059669" title="綠"></button>
+        <button class="dcolor" data-c="#f59e0b" style="--sc:#f59e0b" title="黃"></button>
+        <button class="dcolor" data-c="#111827" style="--sc:#111827" title="黑"></button>
+        <button class="dbtn derase" id="dkErase" title="橡皮擦">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l7-7 6 6-4 4H8z"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+        </button>
+      </div>
+      <button class="dbtn" id="dkClear" title="清除所有筆跡 (C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 21 6"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+      </button>
+      <div class="dsep"></div>
+      <button class="dbtn" id="dkFull" title="全螢幕 (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 教師身分驗證 PIN 碼彈窗 -->
+  <div id="pinModal" class="modal-overlay hidden">
+    <div class="modal-card pin-card">
+      <div class="pin-icon">🔐</div>
+      <h3 class="pin-title">課堂進度控制（教師專用）</h3>
+      <p class="pin-desc">請輸入 4 位教師管理 PIN 碼以解鎖進度控制功能</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="8" placeholder="••••" autocomplete="off" />
+      <div id="pinError" class="pin-error hidden">PIN 碼不正確，請重新輸入</div>
+      <div class="pin-actions">
+        <button id="pinCancelBtn" class="pin-btn pin-btn-cancel">取消</button>
+        <button id="pinConfirmBtn" class="pin-btn pin-btn-confirm">解鎖控制</button>
+      </div>
+      <div class="pin-tip">預設管理碼：<b>8888</b></div>
+    </div>
+  </div>
+
+  <!-- 教師進度控制面板彈窗 -->
+  <div id="teacherModal" class="modal-overlay hidden">
+    <div class="modal-card teacher-card">
+      <div class="teacher-head">
+        <div>
+          <span class="badge" style="background:#2563eb;color:#fff;">教師專用</span>
+          <h2 class="teacher-title">課堂開放進度管理</h2>
+          <p class="teacher-desc">勾選允許學生當前查看的部分，未勾選者自動從目錄與下一頁中隱藏</p>
+        </div>
+        <button class="modal-close" id="teacherCloseBtn" title="關閉">✕</button>
+      </div>
+
+      <!-- 快速進度預設按鈕 -->
+      <div class="preset-section">
+        <div class="preset-label">⚡ 快速進度設定：</div>
+        <div class="preset-buttons">
+          <button class="preset-btn" data-preset="part1">【第 1 部】不定積分公式與換元 (10題)</button>
+          <button class="preset-btn" data-preset="part2">【第 2 部】定積分計算與性質 (6題)</button>
+          <button class="preset-btn" data-preset="part3">【第 3 部】切線、單調極值與反曲點 (8題)</button>
+          <button class="preset-btn" data-preset="part4">【第 4 部】變上限與面積 (6題)</button>
+          <button class="preset-btn" data-preset="part5">【第 5 部】解答大題專案 (10題)</button>
+          <button class="preset-btn" data-preset="mc">【選擇題全體】第 1 至 30 題</button>
+          <button class="preset-btn" data-preset="all">【全部開放】全套 40 題</button>
+          <button class="preset-btn" data-preset="none">【全部清空】</button>
+        </div>
+      </div>
+
+      <!-- 5大部分自由勾選清單 -->
+      <div class="papers-checklist" id="papersChecklist"></div>
+
+      <!-- QR 碼與學生分享連結區 -->
+      <div class="share-section">
+        <div class="share-info">
+          <div class="share-title">📱 投影給學生掃碼（即時同步當前開放進度）</div>
+          <div class="share-url" id="studentShareUrl">載入中...</div>
+        </div>
+        <div class="share-actions">
+          <button class="action-btn" id="showQrBtn" title="大螢幕彈出 QR 碼">📱 大螢幕 QR 碼</button>
+          <button class="action-btn" id="copyUrlBtn" title="複製學生網址">📋 複製學生網址</button>
+        </div>
+      </div>
+
+      <!-- 底部動作 -->
+      <div class="teacher-foot">
+        <div class="foot-stats" id="footStats">已選取 5 大部分 / 40 題</div>
+        <div class="foot-buttons">
+          <button class="foot-btn foot-cancel" id="teacherCancelBtn">取消</button>
+          <button class="foot-btn foot-save" id="teacherSaveBtn">💾 儲存並在當前生效</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR 碼全螢幕放大彈窗 -->
+  <div id="qrModal" class="modal-overlay hidden">
+    <div class="modal-card qr-card">
+      <div class="qr-head">
+        <h3>📱 學生掃碼加入當前進度</h3>
+        <button class="modal-close" id="qrCloseBtn">✕</button>
+      </div>
+      <div class="qr-body">
+        <div id="qrContainer" class="qr-container"></div>
+        <p class="qr-desc">請學生以手機或平板相機掃描，立即載入老師當前開放的複習題目！</p>
+        <p class="qr-url-text" id="qrUrlText"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 離線純前端 QR 碼生成庫 -->
+  <script src="qrcode.min.js"></script>
+
+  <!-- 試卷註冊表與自訂預設設定 -->
+  <script>
+    window.STORAGE_KEY = 'calc_prep_allowed_papers';
+    window.PAPER_REGISTRY = [
+      { id: 'prep-01', year: '測驗前練習', paper: '微積分測驗複習', name: '第一部分 不定積分基本公式、化簡與換元法 (選擇題 01~10)', ch: '第一部分 不定積分與換元法', count: 10, color: '#2563eb' },
+      { id: 'prep-02', year: '測驗前練習', paper: '微積分測驗複習', name: '第二部分 定積分基礎計算、換元法與對稱性質 (選擇題 11~16)', ch: '第二部分 定積分計算與性質', count: 6, color: '#0284c7' },
+      { id: 'prep-03', year: '測驗前練習', paper: '微積分測驗複習', name: '第三部分 曲線切線、單調極值、閉區間最值與反曲點 (選擇題 17~24)', ch: '第三部分 導數應用與曲線特徵', count: 8, color: '#7c3aed' },
+      { id: 'prep-04', year: '測驗前練習', paper: '微積分測驗複習', name: '第四部分 變上限積分求導與定積分求平面面積 (選擇題 25~30)', ch: '第四部分 變上限積分與平面面積', count: 6, color: '#059669' },
+      { id: 'prep-05', year: '測驗前練習', paper: '微積分測驗複習', name: '第五部分 綜合計算大題、三次函數、分段面積與最值應用 (解答題 31~40)', ch: '第五部分 綜合計算大題專攻', count: 10, color: '#b91c1c' }
+    ];
+
+    window.CUSTOM_PRESET_HANDLER = function(presetKey, registry) {
+      if (presetKey === 'part1') return ['prep-01'];
+      if (presetKey === 'part2') return ['prep-02'];
+      if (presetKey === 'part3') return ['prep-03'];
+      if (presetKey === 'part4') return ['prep-04'];
+      if (presetKey === 'part5') return ['prep-05'];
+      if (presetKey === 'mc') return ['prep-01', 'prep-02', 'prep-03', 'prep-04'];
+      if (presetKey === 'all') return registry.map(p => p.id);
+      if (presetKey === 'none') return [];
+      return null;
+    };
+
+    window.CUSTOM_WEEK_PARAM_HANDLER = function(weekParam, registry) {
+      if (weekParam === 'part1') return ['prep-01'];
+      if (weekParam === 'part2') return ['prep-02'];
+      if (weekParam === 'part3') return ['prep-03'];
+      if (weekParam === 'part4') return ['prep-04'];
+      if (weekParam === 'part5') return ['prep-05'];
+      if (weekParam === 'mc') return ['prep-01', 'prep-02', 'prep-03', 'prep-04'];
+      return null;
+    };
+  </script>
+
+  <!-- 載入微積分測驗前練習 5 大部分題庫 -->
+  <script src="ch-prep-01.js?v=20261104"></script>
+  <script src="ch-prep-02.js?v=20261104"></script>
+  <script src="ch-prep-03.js?v=20261104"></script>
+  <script src="ch-prep-04.js?v=20261104"></script>
+  <script src="ch-prep-05.js?v=20261104"></script>
+
+  <!-- 簡報導覽與渲染引擎 -->
+  <script src="engine.js?v=20261023b"></script>
+</body>
+</html>
