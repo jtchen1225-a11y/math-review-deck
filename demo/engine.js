@@ -5,8 +5,10 @@
 (function () {
   const RAW_DECK = (window.DECK || []).slice();
 
-  // 試卷註冊表（5 年 10 卷元資料，亦可由頁面 window.PAPER_REGISTRY 自訂注入）
+  // 試卷註冊表（6 年 12 卷元資料，亦可由頁面 window.PAPER_REGISTRY 自訂注入）
   const PAPER_REGISTRY = window.PAPER_REGISTRY || [
+    { id: '2026-std', year: '2026', paper: '正卷', name: '2026 澳門四校聯考 數學正卷', ch: '2026 正卷', count: 20, color: '#2563eb' },
+    { id: '2026-sup', year: '2026', paper: '附加卷', name: '2026 澳門四校聯考 數學附加卷', ch: '2026 附加卷', count: 5, color: '#7c3aed' },
     { id: '2025-std', year: '2025', paper: '正卷', name: '2025 澳門四校聯考 數學正卷', ch: '2025 正卷', count: 20, color: '#2563eb' },
     { id: '2025-sup', year: '2025', paper: '附加卷', name: '2025 澳門四校聯考 數學附加卷', ch: '2025 附加卷', count: 5, color: '#7c3aed' },
     { id: '2024-std', year: '2024', paper: '正卷', name: '2024 澳門四校聯考 數學正卷', ch: '2024 正卷', count: 20, color: '#059669' },
@@ -1226,7 +1228,8 @@
       }
     }
     let ids = [];
-    if (presetKey === 'week1-2') ids = ['2025-std', '2025-sup'];
+    if (presetKey === 'y2026') ids = ['2026-std', '2026-sup'];
+    else if (presetKey === 'week1-2') ids = ['2025-std', '2025-sup'];
     else if (presetKey === 'week3-4') ids = ['2024-std', '2024-sup'];
     else if (presetKey === 'week5-6') ids = ['2023-std', '2023-sup'];
     else if (presetKey === 'week7-8') ids = ['2022-std', '2022-sup'];
