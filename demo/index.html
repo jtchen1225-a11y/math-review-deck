@@ -151,6 +151,12 @@
           <div class="section-label">⚡ 快速進度選取（依教學週次）：</div>
           <div class="preset-grid">
             <button class="preset-btn" data-preset="mock-z">【模擬卷】Mock Z 全卷</button>
+            <button class="preset-btn" data-preset="mock-y">【模擬卷】Mock Y 全卷</button>
+            <button class="preset-btn" data-preset="mock-x">【模擬卷】Mock X 全卷</button>
+            <button class="preset-btn" data-preset="mock-w">【模擬卷】Mock W 全卷</button>
+            <button class="preset-btn" data-preset="mock-v">【模擬卷】Mock V 全卷</button>
+            <button class="preset-btn" data-preset="mock-u">【模擬卷】Mock U 全卷</button>
+            <button class="preset-btn preset-secondary" data-preset="mock-all">【全部模擬卷 (12 卷)】</button>
             <button class="preset-btn" data-preset="y2026">【2026 最新】2026 全卷</button>
             <button class="preset-btn" data-preset="week1-2">【第 1、2 週】2025 全卷</button>
             <button class="preset-btn" data-preset="week3-4">【第 3、4 週】2024 全卷</button>
@@ -159,7 +165,7 @@
             <button class="preset-btn" data-preset="week9-10">【第 9、10 週】2021 全卷</button>
             <button class="preset-btn preset-secondary" data-preset="cumul-4w">【前 4 週累計】25+24</button>
             <button class="preset-btn preset-secondary" data-preset="cumul-6w">【前 6 週累計】25+24+23</button>
-            <button class="preset-btn preset-all" data-preset="all">【全部開放 (14 卷)】</button>
+            <button class="preset-btn preset-all" data-preset="all">【全部開放 (24 卷)】</button>
             <button class="preset-btn preset-clear" data-preset="none">【全部清空】</button>
           </div>
         </div>
@@ -167,7 +173,7 @@
         <!-- 自由勾選清單 -->
         <div class="papers-section">
           <div class="papers-header">
-            <div class="section-label">📋 歷屆與模擬試卷自由勾選（共 14 卷 · 175 題）：</div>
+            <div class="section-label">📋 歷屆與模擬試卷自由勾選（共 24 卷 · 300 題）：</div>
             <span class="selected-count" id="selectedCountBadge">已選 0 卷 (0 題)</span>
           </div>
           <div class="paper-year-grid" id="paperCheckboxContainer">
@@ -218,9 +224,19 @@
   <!-- 純前端向量 QR 碼生成模組 -->
   <script src="qrcode.min.js?v=20260915"></script>
   <script src="svg.js?v=20260914"></script>
-  <!-- 澳門四校聯考（JAE）模擬卷 Mock Z 與 2021~2026 歷屆正卷與附加卷完整題庫 (14 卷 · 共 175 題) -->
+  <!-- 澳門四校聯考（JAE）模擬卷 Mock U~Z 與 2021~2026 歷屆正卷與附加卷完整題庫 (24 卷 · 共 300 題) -->
   <script src="ch-mock-z-standard.js?v=20261209"></script>
   <script src="ch-mock-z-supp.js?v=20261209"></script>
+  <script src="ch-mock-y-standard.js?v=20261209"></script>
+  <script src="ch-mock-y-supp.js?v=20261209"></script>
+  <script src="ch-mock-x-standard.js?v=20261209"></script>
+  <script src="ch-mock-x-supp.js?v=20261209"></script>
+  <script src="ch-mock-w-standard.js?v=20261209"></script>
+  <script src="ch-mock-w-supp.js?v=20261209"></script>
+  <script src="ch-mock-v-standard.js?v=20261209"></script>
+  <script src="ch-mock-v-supp.js?v=20261209"></script>
+  <script src="ch-mock-u-standard.js?v=20261209"></script>
+  <script src="ch-mock-u-supp.js?v=20261209"></script>
   <script src="ch-2026-standard.js?v=20261202"></script>
   <script src="ch-2026-supp.js?v=20261202"></script>
   <script src="ch-2025-standard.js?v=20260914"></script>
@@ -233,6 +249,6 @@
   <script src="ch-2022-supp.js?v=20260914"></script>
   <script src="ch-2021-standard.js?v=20260914"></script>
   <script src="ch-2021-supp.js?v=20260914"></script>
-  <script src="engine.js?v=20261209"></script>
+  <script src="engine.js?v=20261209b"></script>
 </body>
 </html>

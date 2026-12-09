@@ -5,10 +5,20 @@
 (function () {
   const RAW_DECK = (window.DECK || []).slice();
 
-  // 試卷註冊表（歷屆 6 年 12 卷 + 模擬卷 Mock Z 2 卷，共 14 卷，亦可由頁面 window.PAPER_REGISTRY 自訂注入）
+  // 試卷註冊表（模擬卷 Mock U~Z 12 卷 + 歷屆 6 年 12 卷，共 24 卷，亦可由頁面 window.PAPER_REGISTRY 自訂注入）
   const PAPER_REGISTRY = window.PAPER_REGISTRY || [
     { id: 'mock-z-std', year: 'Mock Z', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock Z 正卷', ch: 'Mock Z 正卷', count: 20, color: '#0284c7' },
     { id: 'mock-z-sup', year: 'Mock Z', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock Z 附加卷', ch: 'Mock Z 附加卷', count: 5, color: '#9333ea' },
+    { id: 'mock-y-std', year: 'Mock Y', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock Y 正卷', ch: 'Mock Y 正卷', count: 20, color: '#059669' },
+    { id: 'mock-y-sup', year: 'Mock Y', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock Y 附加卷', ch: 'Mock Y 附加卷', count: 5, color: '#d97706' },
+    { id: 'mock-x-std', year: 'Mock X', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock X 正卷', ch: 'Mock X 正卷', count: 20, color: '#2563eb' },
+    { id: 'mock-x-sup', year: 'Mock X', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock X 附加卷', ch: 'Mock X 附加卷', count: 5, color: '#e11d48' },
+    { id: 'mock-w-std', year: 'Mock W', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock W 正卷', ch: 'Mock W 正卷', count: 20, color: '#0d9488' },
+    { id: 'mock-w-sup', year: 'Mock W', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock W 附加卷', ch: 'Mock W 附加卷', count: 5, color: '#7c3aed' },
+    { id: 'mock-v-std', year: 'Mock V', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock V 正卷', ch: 'Mock V 正卷', count: 20, color: '#4f46e5' },
+    { id: 'mock-v-sup', year: 'Mock V', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock V 附加卷', ch: 'Mock V 附加卷', count: 5, color: '#ea580c' },
+    { id: 'mock-u-std', year: 'Mock U', paper: '正卷', name: '澳門四校聯考 數學模擬卷 Mock U 正卷', ch: 'Mock U 正卷', count: 20, color: '#0891b2' },
+    { id: 'mock-u-sup', year: 'Mock U', paper: '附加卷', name: '澳門四校聯考 數學模擬卷 Mock U 附加卷', ch: 'Mock U 附加卷', count: 5, color: '#c026d3' },
     { id: '2026-std', year: '2026', paper: '正卷', name: '2026 澳門四校聯考 數學正卷', ch: '2026 正卷', count: 20, color: '#2563eb' },
     { id: '2026-sup', year: '2026', paper: '附加卷', name: '2026 澳門四校聯考 數學附加卷', ch: '2026 附加卷', count: 5, color: '#7c3aed' },
     { id: '2025-std', year: '2025', paper: '正卷', name: '2025 澳門四校聯考 數學正卷', ch: '2025 正卷', count: 20, color: '#2563eb' },
@@ -1231,6 +1241,12 @@
     }
     let ids = [];
     if (presetKey === 'mock-z') ids = ['mock-z-std', 'mock-z-sup'];
+    else if (presetKey === 'mock-y') ids = ['mock-y-std', 'mock-y-sup'];
+    else if (presetKey === 'mock-x') ids = ['mock-x-std', 'mock-x-sup'];
+    else if (presetKey === 'mock-w') ids = ['mock-w-std', 'mock-w-sup'];
+    else if (presetKey === 'mock-v') ids = ['mock-v-std', 'mock-v-sup'];
+    else if (presetKey === 'mock-u') ids = ['mock-u-std', 'mock-u-sup'];
+    else if (presetKey === 'mock-all') ids = ['mock-z-std', 'mock-z-sup', 'mock-y-std', 'mock-y-sup', 'mock-x-std', 'mock-x-sup', 'mock-w-std', 'mock-w-sup', 'mock-v-std', 'mock-v-sup', 'mock-u-std', 'mock-u-sup'];
     else if (presetKey === 'y2026') ids = ['2026-std', '2026-sup'];
     else if (presetKey === 'week1-2') ids = ['2025-std', '2025-sup'];
     else if (presetKey === 'week3-4') ids = ['2024-std', '2024-sup'];
